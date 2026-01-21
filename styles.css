@@ -1,0 +1,35 @@
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif}
+body{margin:0;background:#f6f9fc;color:#111}
+.container{max-width:1100px;margin:24px auto;padding:20px}
+h1{margin:0 0 16px}
+.app-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.video-card{background:#fff;padding:12px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative}
+video{width:100%;height:auto;border-radius:6px;background:#000}
+canvas{position:absolute;left:12px;top:64px;pointer-events:none}
+.controls{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.controls button{padding:8px 12px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.controls button:disabled{opacity:.5;cursor:not-allowed}
+.detected-info{margin-top:12px;background:#f3f8ff;padding:10px;border-radius:6px}
+.students-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.student-card{background:#fff;padding:12px;border-radius:6px;border-left:4px solid #00b4d8;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.student-card strong{display:block;color:#0066cc;margin-bottom:4px;font-size:14px}
+.student-card .info-item{font-size:12px;color:#555;margin:3px 0;line-height:1.4}
+.student-card .confidence{color:#00aa00;font-weight:600}
+.student-card.unknown{border-left-color:#ff6b6b}
+.panel{background:#fff;padding:12px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+
+/* Attendance table */
+.attendance-table{width:100%;border-collapse:collapse;font-size:13px}
+.attendance-table th,.attendance-table td{padding:6px;border-bottom:1px solid #e9f2ff;text-align:left}
+.status.present{color:#1b8f00;font-weight:600}
+.status.absent{color:#d63131;font-weight:600}
+.attendance-controls{margin-bottom:6px}
+.enroll label{display:block;margin-bottom:8px}
+.enroll input{width:100%;padding:8px;border:1px solid #ddd;border-radius:4px}
+.enroll button{margin-top:8px;padding:8px 12px}
+.db ul{list-style:none;padding:0;margin:0}
+.db li{padding:6px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.db button{padding:4px 8px}
+.note{font-size:12px;color:#666}
+footer{margin-top:16px;color:#666;font-size:13px}
+@media(max-width:880px){.app-grid{grid-template-columns:1fr}}

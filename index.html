@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Facial Biometric - Student Info</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Facial Biometric Student Info</h1>
+
+      <div class="app-grid">
+        <div class="video-card">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="overlay"></canvas>
+
+          <div class="controls">
+            <button id="startBtn">Start Recognition</button>
+            <button id="stopBtn" disabled>Stop</button>
+            <button id="enrollModeBtn">Enter Enroll Mode</button>
+            <button id="exportBtn">Export DB</button>
+            <input id="fileInput" type="file" accept="application/json" multiple style="display:none" />
+            <button id="importBtn">Import DB (Multiple)</button>
+          </div>
+
+          <div id="detectedInfo" class="detected-info">
+            <h3>Detected Students:</h3>
+            <div id="studentDetails" class="students-grid">No face detected</div>
+          </div>
+
+          <div id="attendance" class="detected-info attendance">
+            <h3>Attendance Log:</h3>
+            <div class="attendance-controls" style="display:flex;gap:8px;margin-bottom:8px">
+              <button id="clearAttendanceBtn">Clear Attendance</button>
+            </div>
+            <table id="attendanceTable" class="attendance-table">
+              <thead>
+                <tr><th>Date</th><th>Time</th><th>Day</th><th>Name</th><th>ID</th><th>Status</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <section class="enroll" id="enrollSection">
+            <h2>Enroll Student</h2>
+            <form id="enrollForm">
+              <label>Name <input id="name" required /></label>
+              <label>Student ID <input id="studentId" required /></label>
+              <label>Class <input id="className" /></label>
+              <label>Additional Info <input id="extra" /></label>
+              <button id="enrollBtn" type="submit">Enroll From Video</button>
+            </form>
+            <p class="note">Make sure a face is visible in the video when you click Enroll.</p>
+          </section>
+
+          <section class="db">
+            <h2>Saved Students</h2>
+            <ul id="studentsList"></ul>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <p>Uses <a href="https://github.com/justadudewhohacks/face-api.js" target="_blank">face-api.js</a> (runs in the browser)</p>
+      </footer>
+    </div>
+
+    <!-- face-api.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
